@@ -1,0 +1,52 @@
+version: "3.8"
+
+services:
+  hermes-webui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hermes-webui
+    ports:
+      - "8080:8000"
+    environment:
+      # ── Hermes Agent API (OpenAI-compatible) ───────────────────
+      # Use host.docker.internal so the container reaches the Hermes Agent
+      # running on the Docker host (published on 8642), NOT the container itself.
+      HERMES_API_URL: "http://host.docker.internal:8642/v1"
+      HERMES_API_KEY: "64a4e4f0ba0afb1031853b842ad5893586ad66f7bbee8cd825fdcae1542f7a92"
+      HERMES_MODEL: "hermes-agent"
+
+      # ── Hermes skills location ─────────────────────────────────
+      # Points at the mounted host skills directory (see volumes below).
+      HERMES_HOME: "/hermes"
+
+      # ── Dify API (for integrating published Dify agents) ────────
+      DIFY_API_BASE: "http://10.203.4.13/v1"
+      DIFY_API_KEY: "app-e3yXXyxk9cP6iOEFSClCWOWp"
+      DIFY_USER: "abc-123"
+
+      # ── GPUStack (model list) ───────────────────────────────────
+      GPUSTACK_API_BASE: "http://10.203.35.99:9090/v1"
+      GPUSTACK_API_KEY: "gpustack_d4226eaf0e4b7f5c_9f30b341f4f72a1d2f70732575441543"
+
+      # ── App Settings ────────────────────────────────────────────
+      APP_TITLE: "Hermes AI"
+      APP_SUBTITLE: "让工作更简单。"
+      APP_HOST: "0.0.0.0"
+      APP_PORT: "8000"
+
+      # ── Database ────────────────────────────────────────────────
+      WEBUI_DB_PATH: "/data/chat.db"
+
+      # ── Hermes Agent Display ────────────────────────────────────
+      HERMES_AGENT_NAME: "Hermes Agent"
+      HERMES_AGENT_DESC: "具备长期记忆、技能与工具调用能力的智能体，支持计算机操作。"
+    volumes:
+      - webui-data:/data
+      # Mount the host Hermes skills directory so the UI can list installed
+      # skills. The container sees them at /hermes/skills (HERMES_HOME=/hermes).
+      - "E:/hermes-data/.hermes:/hermes:rw"
+    restart: unless-stopped
+
+volumes:
+  webui-data:

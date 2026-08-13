@@ -1,0 +1,22 @@
+services:
+  hermes:
+    image: nousresearch/hermes-agent:latest
+    container_name: hermes-agent
+    restart: unless-stopped
+    command: gateway run
+    ports:
+      - "8642:8642"   # API 与健康检查端口
+      - "9119:9119"   # 管理仪表盘端口
+    volumes:
+      - ./data:/opt/data
+      - /var/run/docker.sock:/var/run/docker.sock  # 让 Hermes 能调用宿主 Docker 守护进程
+    environment:
+      HERMES_DASHBOARD: "1"
+      API_SERVER_ENABLED: "true"
+      API_SERVER_HOST: "0.0.0.0"
+      API_SERVER_KEY: "e0e108f9d02f319e759e6dcc4d80448911a76c2aa139ef924308f3ef22225dcd"
+      # 对接本地 gpustack 部署的模型服务
+      HERMES_MODEL_PROVIDER: "openai"
+      HERMES_MODEL_NAME: "qwen3.6-27b"
+      OPENAI_BASE_URL: "http://10.203.35.99:9090/v1"
+      OPENAI_API_KEY: "gpustack_d4226eaf0e4b7f5c_9f30b341f4f72a1d2f70732575441543"

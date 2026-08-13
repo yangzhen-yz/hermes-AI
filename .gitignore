@@ -1,0 +1,54 @@
+# ── Python ───────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+*.pid
+
+# ── Node ─────────────────────────────────────────────
+node_modules/
+dist/
+*.local
+vite.config.js.timestamp-*.mjs
+
+# ── 环境变量与密钥（保留 .env.example） ───────────────
+.env
+.env.local
+.env.*.local
+
+# ── 数据库 / 运行时数据 ──────────────────────────────
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+data/*.db
+
+# Hermes Agent 容器运行时挂载数据（数据库/缓存/日志/密钥等，勿提交）
+hermes/data/
+
+# webui backend 运行时数据库
+webui/backend/data/*.db
+
+# ── 日志 ─────────────────────────────────────────────
+*.log
+logs/
+
+# ── 构建产物 / 缓存 ──────────────────────────────────
+*.bin
+cache/
+audio_cache/
+image_cache/
+backups/
+
+# ── 临时工具产物 ─────────────────────────────────────
+.playwright-cli/
+.workbuddy/
+
+# ── OS ───────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── IDE ──────────────────────────────────────────────
+.vscode/
+.idea/
